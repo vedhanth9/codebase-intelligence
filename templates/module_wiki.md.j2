@@ -1,0 +1,71 @@
+{{ freshness_header }}
+# {{ module_name }} — Module Documentation
+
+## Overview
+{{ overview }}
+
+## Key Files
+| File | Purpose | Centrality | Owner |
+|------|---------|------------|-------|
+{% for f in key_files -%}
+| `{{ f.path }}` | {{ f.purpose }} | {{ f.centrality }} | {{ f.owner }} |
+{% endfor %}
+
+## Key Classes & Functions
+{% for sym in key_symbols -%}
+- **`{{ sym.name }}`** ({{ sym.kind }}) — {{ sym.description }}
+{% endfor %}
+
+## Dependencies
+### This module imports from:
+{% for dep in imports_from -%}
+- `{{ dep }}`
+{% endfor %}
+{% if not imports_from -%}
+- (none)
+{% endif %}
+
+### This module is imported by:
+{% for dep in imported_by -%}
+- `{{ dep }}`
+{% endfor %}
+{% if not imported_by -%}
+- (none)
+{% endif %}
+
+{% if hotspots %}
+## ⚠ Hotspots — Handle With Care
+{% for h in hotspots -%}
+- **`{{ h.file_path }}`** — {{ h.churn_count }} commits, complexity {{ h.complexity_score }}, owner: {{ h.primary_owner }}
+{% endfor %}
+{% endif %}
+
+{% if co_changes %}
+## Hidden Coupling (co-change pairs without import links)
+{% for pair in co_changes -%}
+- `{{ pair.file_a }}` ↔ `{{ pair.file_b }}` — co-changed {{ pair.co_change_count }} times
+{% endfor %}
+{% endif %}
+
+{% if decisions %}
+## Architectural Decisions
+{% for d in decisions -%}
+- **{{ d.summary }}** (`{{ d.file_path }}:{{ d.line_number }}`)
+  - Rationale: {{ d.rationale }}
+  - Status: {{ d.status }}
+{% endfor %}
+{% endif %}
+
+{% if ownership_risks %}
+## Ownership & Bus Factor
+{% for o in ownership_risks -%}
+- `{{ o.file_path }}` — {{ o.top_owner }} owns {{ o.top_owner_pct }}% (bus factor: {{ o.bus_factor }})
+{% endfor %}
+{% endif %}
+
+{% if significant_commits %}
+## Recent Meaningful Changes
+{% for c in significant_commits -%}
+- `{{ c.hash }}` {{ c.message }} ({{ c.author }})
+{% endfor %}
+{% endif %}

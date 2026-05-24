@@ -1,0 +1,26 @@
+# Codebase Intelligence — Dependencies
+# ─────────────────────────────────────
+
+# CLI
+click>=8.1,<9
+
+# LLM provider abstraction (supports Gemini, Anthropic, OpenAI, DeepSeek, Groq)
+litellm>=1.50,<2
+
+# Graph analysis
+networkx>=3.3,<4
+
+# Git operations
+gitpython>=3.1,<4
+
+# Template rendering
+jinja2>=3.1,<4
+
+# .gitignore parsing
+pathspec>=0.12,<1
+
+# Config parsing
+pyyaml>=6.0,<7
+
+# Rich terminal output
+rich>=13,<14

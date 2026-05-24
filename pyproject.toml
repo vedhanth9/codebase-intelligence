@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codebase-intelligence"
+version = "0.1.0"
+description = "Generate codebase intelligence for AI coding agents — CLAUDE.md, copilot-instructions.md, AGENTS.md, and per-module documentation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+keywords = ["ai", "documentation", "codebase", "claude", "copilot", "codex", "mcp"]
+
+dependencies = [
+    "click>=8.1,<9",
+    "litellm>=1.50,<2",
+    "networkx>=3.3,<4",
+    "gitpython>=3.1,<4",
+    "jinja2>=3.1,<4",
+    "pathspec>=0.12,<1",
+    "pyyaml>=6.0,<7",
+    "rich>=13,<14",
+]
+
+[project.scripts]
+codebase-intel = "cli:cli"
+
+[tool.setuptools]
+packages = [
+    "models",
+    "parsers",
+    "workers",
+    "workers.phase1_analysis",
+    "workers.phase2_generation",
+    "workers.phase3_output",
+    "orchestrator",
+    "evaluator",
+    "utils",
+]
+
+[tool.setuptools.package-data]
+"templates" = ["*.j2"]
